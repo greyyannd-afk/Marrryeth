@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hey Marybeth :)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rose:    #e8688a;
+      --blush:   #f9cdd8;
+      --cream:   #fff8f5;
+      --plum:    #5c2d45;
+      --gold:    #f0c060;
+      --text:    #3a1a28;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ── FLOATING HEARTS BACKGROUND ── */
+    #hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .fh {
+      position: absolute;
+      bottom: -60px;
+      font-size: 1.4rem;
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg);   opacity: 0; }
+      10%  { opacity: 0.55; }
+      90%  { opacity: 0.35; }
+      100% { transform: translateY(-110vh) rotate(30deg); opacity: 0; }
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 2rem;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── SECTION 1 — HEY ── */
+    #s1 { background: linear-gradient(160deg, #fff0f5 0%, #ffe4ee 100%); }
+    #s1 h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 10vw, 7rem);
+      color: var(--plum);
+      line-height: 1.1;
+    }
+    #s1 h1 span {
+      color: var(--rose);
+      font-style: italic;
+    }
+    #s1 p {
+      margin-top: 1.2rem;
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      color: #9e5070;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+    }
+    .pulse-heart {
+      display: inline-block;
+      font-size: 2.5rem;
+      margin-top: 2rem;
+      animation: heartbeat 1.2s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      30%       { transform: scale(1.25); }
+      60%       { transform: scale(1.1); }
+    }
+
+    /* ── SECTION 2 — DATE ── */
+    #s2 {
+      background: var(--plum);
+      color: var(--blush);
+    }
+    #s2 .label {
+      font-size: clamp(0.8rem, 2vw, 1rem);
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      opacity: 0.6;
+      margin-bottom: 0.8rem;
+    }
+    #s2 #live-date {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 6vw, 4rem);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    #s2 #live-time {
+      font-size: clamp(1.2rem, 4vw, 2.5rem);
+      margin-top: 0.4rem;
+      opacity: 0.8;
+    }
+    #s2 p.sub {
+      margin-top: 1.5rem;
+      font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+      opacity: 0.7;
+      max-width: 480px;
+    }
+
+    /* ── SECTION 3 — STORY ── */
+    #s3 {
+      background: linear-gradient(160deg, #fff0f3 0%, #fce8f0 100%);
+    }
+    .story-lines p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 3.5vw, 2rem);
+      color: var(--plum);
+      line-height: 1.7;
+      margin-bottom: 0.6rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .story-lines p.lit {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .story-lines p em {
+      color: var(--rose);
+      font-style: italic;
+    }
+    .story-lines p strong {
+      color: var(--rose);
+    }
+
+    /* ── SECTION 4 — THE QUESTION ── */
+    #s4 {
+      background: var(--plum);
+      color: var(--cream);
+    }
+    #s4 .question-label {
+      font-size: clamp(0.8rem, 2vw, 1rem);
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    #s4 .q-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 4vw, 2.2rem);
+      line-height: 1.55;
+      max-width: 680px;
+      color: var(--blush);
+    }
+    #s4 .q-text #q-live-date {
+      color: var(--gold);
+      font-style: italic;
+    }
+    #s4 .buttons {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+    .btn-yes {
+      background: var(--rose);
+      color: #fff;
+      border: none;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      padding: 1rem 2.8rem;
+      border-radius: 100px;
+      cursor: pointer;
+      box-shadow: 0 8px 30px rgba(232,104,138,0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-yes:hover {
+      transform: scale(1.07) translateY(-3px);
+      box-shadow: 0 14px 40px rgba(232,104,138,0.55);
+    }
+    .btn-no {
+      background: transparent;
+      color: var(--blush);
+      border: 2px solid rgba(249,205,216,0.4);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 300;
+      padding: 0.85rem 2rem;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s, font-size 0.2s;
+      position: relative;
+    }
+    .btn-no:hover {
+      border-color: rgba(249,205,216,0.7);
+    }
+
+    /* ── POPUP ── */
+    #popup {
+      position: fixed;
+      z-index: 999;
+      background: #fff;
+      color: var(--plum);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-style: italic;
+      padding: 1.4rem 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(92,45,69,0.25);
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.25s, transform 0.25s;
+      max-width: 90vw;
+      text-align: center;
+    }
+    #popup.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ── SECTION 5 — YES PAGE ── */
+    #s5 {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 2rem;
+      min-height: 100vh;
+      background: linear-gradient(160deg, #ffe4ee 0%, #ffd0e3 100%);
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    #s5.active {
+      display: flex;
+      opacity: 1;
+    }
+    #s5 h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 8vw, 5.5rem);
+      color: var(--plum);
+      line-height: 1.15;
+    }
+    #s5 h1 span { color: var(--rose); }
+    #s5 p {
+      margin-top: 1.5rem;
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      color: #9e5070;
+      max-width: 560px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+    #s5 .big-heart {
+      font-size: 5rem;
+      margin: 2rem 0;
+      animation: heartbeat 1s ease-in-out infinite;
+    }
+    #s5 .confetti-area {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      opacity: 0;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ── DECORATIVE DASHES ── */
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: var(--rose);
+      border-radius: 10px;
+      margin: 1.5rem auto;
+      opacity: 0.5;
+    }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--blush); border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+<!-- Floating hearts background -->
+<div id="hearts-bg"></div>
+
+<!-- Popup for "no" button -->
+<div id="popup"></div>
+
+<!-- ── SECTION 1 — HEY ── -->
+<div class="section" id="s1">
+  <h1>Hey, <span>Marybeth</span></h1>
+  <div class="divider"></div>
+  <p>I really like your name btw 🌷</p>
+  <div class="pulse-heart">🤍</div>
+</div>
+
+<!-- ── SECTION 2 — LIVE DATE ── -->
+<div class="section" id="s2">
+  <div class="label">Right now, it's</div>
+  <div id="live-date">—</div>
+  <div id="live-time">—</div>
+  <p class="sub">And there's something I've been wanting to say for a while now…</p>
+</div>
+
+<!-- ── SECTION 3 — STORY ── -->
+<div class="section" id="s3">
+  <div class="story-lines" id="story-lines">
+    <p>I thought about sending you a long message.</p>
+    <p>Something casual, like nothing was a big deal.</p>
+    <p>But then I stopped.</p>
+    <p>Because you <em>are</em> a big deal.</p>
+    <p>Like, a really <strong>big deal</strong>.</p>
+    <p>So I wanted to do this <em>properly.</em></p>
+  </div>
+</div>
+
+<!-- ── SECTION 4 — THE QUESTION ── -->
+<div class="section" id="s4">
+  <div class="question-label">Okay here goes…</div>
+  <p class="q-text">
+    So at <span id="q-live-date">this very moment</span>,<br/>
+    would you like to make me yours? 🌹
+  </p>
+  <div class="buttons">
+    <button class="btn-yes" id="btn-yes">YEAYY, yes! 💕</button>
+    <button class="btn-no"  id="btn-no">no…</button>
+  </div>
+</div>
+
+<!-- ── SECTION 5 — HAPPY PAGE (overlay) ── -->
+<div id="s5">
+  <div class="confetti-area" id="confetti-area"></div>
+  <div class="big-heart">💗</div>
+  <h1>YES!!! <span>I'm so happy!!!</span></h1>
+  <div class="divider"></div>
+  <p>
+    Okay I'm literally screaming right now 😭<br/>
+    Thank you for saying yes, Marybeth.<br/>
+    I promise to be the best for you,<br/>
+    to make you smile on your worst days,<br/>
+    and to always choose you. 🌷
+  </p>
+  <p style="margin-top:1.5rem; font-size:1.1rem; opacity:0.65;">
+    (screenshot this moment, it's historic 📸)
+  </p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+  /* ── FLOATING HEARTS ── */
+  const heartsBg = document.getElementById('hearts-bg');
+  const heartEmojis = ['🤍','💗','🌸','💕','🌷','✨','💓'];
+  for (let i = 0; i < 22; i++) {
+    const h = document.createElement('span');
+    h.classList.add('fh');
+    h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (0.9 + Math.random() * 1.4) + 'rem';
+    h.style.animationDuration = (8 + Math.random() * 14) + 's';
+    h.style.animationDelay   = (Math.random() * 14) + 's';
+    heartsBg.appendChild(h);
+  }
+
+  /* ── LIVE DATE / TIME ── */
+  const months = ['January','February','March','April','May','June',
+                  'July','August','September','October','November','December'];
+  const days   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function updateTime() {
+    const now = new Date();
+    const day   = days[now.getDay()];
+    const date  = now.getDate();
+    const month = months[now.getMonth()];
+    const year  = now.getFullYear();
+    const hh    = pad(now.getHours());
+    const mm    = pad(now.getMinutes());
+    const ss    = pad(now.getSeconds());
+
+    const dateStr = `${day}, ${date} ${month} ${year}`;
+    const timeStr = `${hh}:${mm}:${ss}`;
+
+    const el1 = document.getElementById('live-date');
+    const el2 = document.getElementById('live-time');
+    const el3 = document.getElementById('q-live-date');
+    if (el1) el1.textContent = dateStr;
+    if (el2) el2.textContent = timeStr;
+    if (el3) el3.textContent = `${day}, ${date} ${month} ${year} at ${hh}:${mm}:${ss}`;
+  }
+  updateTime();
+  setInterval(updateTime, 1000);
+
+  /* ── INTERSECTION OBSERVER — SECTION REVEAL ── */
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.2 });
+  sections.forEach(s => observer.observe(s));
+
+  /* ── STORY LINES STAGGER ── */
+  const storyObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const lines = e.target.querySelectorAll('p');
+        lines.forEach((p, i) => {
+          setTimeout(() => p.classList.add('lit'), i * 350);
+        });
+        storyObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  storyObs.observe(document.getElementById('story-lines'));
+
+  /* ── NO BUTTON — POPUP LOOP ── */
+  const noMessages = [
+    "u sure? 🥺",
+    "ade we deadass?",
+    "really bro? 😭",
+    "come on…",
+    "think again bestie",
+    "ade we deadass tho??",
+    "okay but… u sure sure?"
+  ];
+  let noCount = 0;
+  let noFontSize = 1;
+  const popup = document.getElementById('popup');
+  let popupTimer = null;
+
+  document.getElementById('btn-no').addEventListener('click', function(e) {
+    // Show popup near the button
+    const rect = e.target.getBoundingClientRect();
+    popup.textContent = noMessages[noCount % noMessages.length];
+    popup.style.left = Math.min(rect.left, window.innerWidth - 320) + 'px';
+    popup.style.top  = (rect.top - 80) + 'px';
+
+    // Show
+    popup.classList.add('show');
+    clearTimeout(popupTimer);
+    popupTimer = setTimeout(() => popup.classList.remove('show'), 1800);
+
+    // Shrink the "no" button a little each time (max shrink = 0.65rem)
+    noFontSize = Math.max(0.65, noFontSize - 0.07);
+    this.style.fontSize = noFontSize + 'rem';
+
+    noCount++;
+  });
+
+  /* ── YES BUTTON ── */
+  document.getElementById('btn-yes').addEventListener('click', function() {
+    const page = document.getElementById('s5');
+    page.style.display = 'flex';
+    // force reflow then fade in
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        page.style.opacity = '1';
+        page.classList.add('active');
+        launchConfetti();
+      });
+    });
+  });
+
+  /* ── CONFETTI ── */
+  function launchConfetti() {
+    const area   = document.getElementById('confetti-area');
+    const colors = ['#e8688a','#f0c060','#f9cdd8','#5c2d45','#ffaac8','#fff0f5'];
+    const shapes = ['border-radius:50%','border-radius:2px','border-radius:0'];
+    for (let i = 0; i < 90; i++) {
+      const c = document.createElement('div');
+      c.classList.add('confetti-piece');
+      c.style.left     = Math.random() * 100 + 'vw';
+      c.style.top      = '-20px';
+      c.style.width    = (6 + Math.random() * 10) + 'px';
+      c.style.height   = (6 + Math.random() * 10) + 'px';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.cssText += ';' + shapes[Math.floor(Math.random() * shapes.length)];
+      c.style.animationDuration = (2 + Math.random() * 3) + 's';
+      c.style.animationDelay   = (Math.random() * 2) + 's';
+      area.appendChild(c);
+    }
+    // Repeat confetti
+    setTimeout(launchConfetti, 5000);
+  }
+</script>
+</body>
+</html>
